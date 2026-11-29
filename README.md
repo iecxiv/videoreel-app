@@ -17,6 +17,12 @@
 Modifications are tracked in this repository's git history (the `upstream` branch holds the untouched original history),
 as required by GPL-3.0 section 5(a). Current version: `1.47.1-videoreel.1`.
 
+## Download
+
+Get the latest signed APK from the [latest release](https://github.com/iecxiv/videoreel-app/releases/latest).
+Each release includes a `SHA256SUMS-<version>.txt` file to verify the download.
+[![Latest release](https://img.shields.io/github/v/release/iecxiv/videoreel-app?label=download)](https://github.com/iecxiv/videoreel-app/releases/latest)
+
 ---
 
 ## Original README (upstream)
