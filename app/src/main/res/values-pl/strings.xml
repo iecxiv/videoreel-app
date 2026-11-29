@@ -3,7 +3,7 @@
     <!-- Polish -->
     <string name="language_code">pl</string>
     <string name="script_code" />
-    <string name="app_name">PhotoPrism Galeria</string>
+    <string name="app_name">VideoReel</string>
 
     <string name="media_type_image">Zdjęcie</string>
     <string name="media_type_animated">Animacja</string>

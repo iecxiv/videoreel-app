@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ua.com.radiokot.photoprism.view.ZeroTopFadingEdgeNestedScrollView
+    <iecxiv.videoreel.view.ZeroTopFadingEdgeNestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginBottom="8dp"
@@ -59,7 +59,7 @@
                 android:textAppearance="@style/TextAppearance.Material3.LabelLarge" />
 
         </LinearLayout>
-    </ua.com.radiokot.photoprism.view.ZeroTopFadingEdgeNestedScrollView>
+    </iecxiv.videoreel.view.ZeroTopFadingEdgeNestedScrollView>
 
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/buttons_barrier"

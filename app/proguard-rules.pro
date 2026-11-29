@@ -41,7 +41,7 @@
 }
 
 # Own serialization
--keep class ua.com.radiokot.photoprism.** { *; }
+-keep class iecxiv.videoreel.** { *; }
 -keepclassmembers enum * {
     public static **[] values();
     public static ** valueOf(java.lang.String);

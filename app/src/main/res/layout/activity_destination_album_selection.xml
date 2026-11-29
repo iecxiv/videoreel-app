@@ -31,7 +31,7 @@
             android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
     </com.google.android.material.appbar.MaterialToolbar>
 
-    <ua.com.radiokot.photoprism.view.ThemedSwipeRefreshLayout
+    <iecxiv.videoreel.view.ThemedSwipeRefreshLayout
         android:id="@+id/swipe_refresh_layout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -46,7 +46,7 @@
             android:paddingBottom="72dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/list_item_import_album" />
-    </ua.com.radiokot.photoprism.view.ThemedSwipeRefreshLayout>
+    </iecxiv.videoreel.view.ThemedSwipeRefreshLayout>
 
     <!-- Invisible visibility is important for this FAB.
     Without it there is no initial show animation.
@@ -66,7 +66,7 @@
         tools:targetApi="o"
         tools:visibility="visible" />
 
-    <ua.com.radiokot.photoprism.view.ErrorView
+    <iecxiv.videoreel.view.ErrorView
         android:id="@+id/error_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"

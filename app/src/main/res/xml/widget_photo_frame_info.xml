@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:configure="ua.com.radiokot.photoprism.features.widgets.photoframe.view.PhotoFrameWidgetConfigurationActivity"
+    android:configure="iecxiv.videoreel.features.widgets.photoframe.view.PhotoFrameWidgetConfigurationActivity"
     android:description="@string/photo_frame_widget_description"
     android:initialLayout="@layout/widget_photo_frame"
     android:minWidth="50dp"

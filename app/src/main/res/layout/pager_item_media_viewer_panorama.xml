@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ua.com.radiokot.photoprism.features.viewer.view.Panorama2DPreviewView
+    <iecxiv.videoreel.features.viewer.view.Panorama2DPreviewView
         android:id="@+id/panorama_preview_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

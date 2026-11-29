@@ -2,7 +2,7 @@
     <!-- Italian -->
     <string name="language_code">it</string>
     <string name="script_code" />
-    <string name="app_name">PhotoPrism Galleria</string>
+    <string name="app_name">VideoReel</string>
 
     <string name="media_type_image">Immagine</string>
     <string name="media_type_animated">Animazione</string>

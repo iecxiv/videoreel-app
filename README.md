@@ -1,3 +1,26 @@
+# VideoReel
+
+> **VideoReel is a modified fork of [PhotoPrism Gallery for Android](https://github.com/Radiokot/photoprism-android-client) by Radiokot.**
+> It is an independent repository, not affiliated with or endorsed by the original author.
+> Based on upstream version **1.47.1** (commit `345a8fea`), synced on 2026-11-29.
+> Licensed under the **GNU GPL v3.0**, the same license as the original project (see [LICENSE](LICENSE)).
+
+## What is different from the original
+
+- Vertical, Reels-style navigation in the media viewer.
+- A shuffle button: when enabled, each vertical swipe jumps to a random item.
+- New identity: app name **VideoReel**, application ID / package `iecxiv.videoreel`, URI scheme `videoreel`.
+  It installs side by side with the original app and does not share its data or settings.
+- Release APKs are signed with the maintainer's own key.
+- Upstream CI workflows and fastlane metadata were removed.
+
+Modifications are tracked in this repository's git history (the `upstream` branch holds the untouched original history),
+as required by GPL-3.0 section 5(a). Current version: `1.47.1-videoreel.1`.
+
+---
+
+## Original README (upstream)
+
 # <img src="app/src/main/res/mipmap-hdpi/ic_launcher.png" alt="Icon" style="vertical-align: bottom; height: 36px;"/> Gallery for PhotoPrism
 
 [![GitHub discussions](https://img.shields.io/github/discussions/Radiokot/photoprism-android-client?label=Discussions&color=e2e0f6&style=flat-square)](https://github.com/Radiokot/photoprism-android-client/discussions) 

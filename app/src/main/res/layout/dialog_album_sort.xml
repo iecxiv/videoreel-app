@@ -50,7 +50,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <ua.com.radiokot.photoprism.view.WrapContentListView
+            <iecxiv.videoreel.view.WrapContentListView
                 android:id="@+id/order_list_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

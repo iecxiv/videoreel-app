@@ -18,7 +18,7 @@
         android:requiresFadingEdge="vertical"
         android:scrollbars="none">
 
-        <ua.com.radiokot.photoprism.view.UnlimitedNavigationRailView
+        <iecxiv.videoreel.view.UnlimitedNavigationRailView
             android:id="@+id/navigation_rail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

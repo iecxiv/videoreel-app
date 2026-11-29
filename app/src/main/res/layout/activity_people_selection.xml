@@ -16,7 +16,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:title="@string/people" />
 
-    <ua.com.radiokot.photoprism.view.ThemedSwipeRefreshLayout
+    <iecxiv.videoreel.view.ThemedSwipeRefreshLayout
         android:id="@+id/swipe_refresh_layout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -38,7 +38,7 @@
             tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             tools:listitem="@layout/list_item_gallery_search_person"
             tools:spanCount="3" />
-    </ua.com.radiokot.photoprism.view.ThemedSwipeRefreshLayout>
+    </iecxiv.videoreel.view.ThemedSwipeRefreshLayout>
 
     <!-- Invisible visibility is important for this FAB.
     Without it there is no initial show animation.
@@ -58,7 +58,7 @@
         tools:targetApi="o"
         tools:visibility="visible" />
 
-    <ua.com.radiokot.photoprism.view.ErrorView
+    <iecxiv.videoreel.view.ErrorView
         android:id="@+id/error_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"

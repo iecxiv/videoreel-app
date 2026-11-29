@@ -49,4 +49,4 @@ keys/
 app/keystore.properties
 
 # Dev playground
-app/src/test/java/ua/com/radiokot/photoprism/dev/
+app/src/test/java/iecxiv/videoreel/dev/

@@ -16,7 +16,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:title="@string/albums" />
 
-    <ua.com.radiokot.photoprism.view.ThemedSwipeRefreshLayout
+    <iecxiv.videoreel.view.ThemedSwipeRefreshLayout
         android:id="@+id/swipe_refresh_layout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -37,9 +37,9 @@
             tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             tools:listitem="@layout/list_item_gallery_search_album"
             tools:spanCount="3" />
-    </ua.com.radiokot.photoprism.view.ThemedSwipeRefreshLayout>
+    </iecxiv.videoreel.view.ThemedSwipeRefreshLayout>
 
-    <ua.com.radiokot.photoprism.view.ErrorView
+    <iecxiv.videoreel.view.ErrorView
         android:id="@+id/error_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"

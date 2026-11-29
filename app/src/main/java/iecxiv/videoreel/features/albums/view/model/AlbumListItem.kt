@@ -1,0 +1,100 @@
+package iecxiv.videoreel.features.albums.view.model
+
+import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
+import com.mikepenz.fastadapter.FastAdapter
+import com.mikepenz.fastadapter.items.AbstractItem
+import com.squareup.picasso.Picasso
+import org.koin.core.component.KoinScopeComponent
+import org.koin.core.component.inject
+import org.koin.core.qualifier.named
+import org.koin.core.scope.Scope
+import iecxiv.videoreel.R
+import iecxiv.videoreel.databinding.ListItemCollectionBinding
+import iecxiv.videoreel.di.DI_SCOPE_SESSION
+import iecxiv.videoreel.di.UTC_MONTH_YEAR_DATE_FORMAT
+import iecxiv.videoreel.extension.capitalized
+import iecxiv.videoreel.extension.hardwareOr565
+import iecxiv.videoreel.features.albums.data.model.Album
+import iecxiv.videoreel.features.gallery.logic.MediaPreviewUrlFactory
+import iecxiv.videoreel.util.LocalDate
+import java.text.DateFormat
+
+class AlbumListItem(
+    private val title: String,
+    private val monthTitleDate: LocalDate?,
+    private val description: String?,
+    private val thumbnailUrl: String,
+    val source: Album?,
+) : AbstractItem<AlbumListItem.ViewHolder>() {
+
+    constructor(
+        source: Album,
+        previewUrlFactory: MediaPreviewUrlFactory,
+    ) : this(
+        title = source.title,
+        monthTitleDate =
+        if (source.type == Album.TypeName.MONTH)
+            source.ymdLocalDate
+        else
+            null,
+        description = source.path?.let { "/$it" },
+        thumbnailUrl = previewUrlFactory.getThumbnailUrl(
+            thumbnailHash = source.thumbnailHash,
+            sizePx = 500,
+        ),
+        source = source,
+    )
+
+    override val layoutRes: Int =
+        R.layout.list_item_collection
+
+    override val type: Int =
+        R.layout.list_item_collection
+
+    override var identifier: Long =
+        source?.hashCode()?.toLong() ?: -1L
+
+    override fun getViewHolder(v: View): ViewHolder =
+        ViewHolder(v)
+
+    class ViewHolder(itemView: View) :
+        FastAdapter.ViewHolder<AlbumListItem>(itemView), KoinScopeComponent {
+        override val scope: Scope
+            get() = getKoin().getScope(DI_SCOPE_SESSION)
+
+        private val view = ListItemCollectionBinding.bind(itemView)
+        private val picasso: Picasso by inject()
+        private val monthYearDateFormat: DateFormat by inject(named(UTC_MONTH_YEAR_DATE_FORMAT))
+
+        override fun bindView(item: AlbumListItem, payloads: List<Any>) {
+            view.imageView.contentDescription = item.title
+
+            picasso
+                .load(item.thumbnailUrl)
+                .hardwareOr565()
+                .placeholder(R.drawable.image_placeholder)
+                .fit()
+                .centerCrop()
+                .into(view.imageView)
+
+            view.titleTextView.text =
+                if (item.monthTitleDate != null)
+                    monthYearDateFormat.format(item.monthTitleDate).capitalized()
+                else
+                    item.title
+            view.titleTextView.isSelected = true
+
+            view.descriptionTextView.isVisible = item.description != null
+            view.descriptionTextView.text = item.description
+            view.descriptionTextView.isSelected = true
+
+            ViewCompat.setTooltipText(view.root, item.title)
+        }
+
+        override fun unbindView(item: AlbumListItem) {
+            picasso.cancelRequest(view.imageView)
+        }
+    }
+}

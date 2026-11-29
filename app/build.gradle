@@ -17,7 +17,7 @@ def ciSigningKeystoreFile = project.file("ci-signing.jks")
 def fileProviderAuthority = ""
 
 android {
-    namespace "ua.com.radiokot.photoprism"
+    namespace "iecxiv.videoreel"
 
     //noinspection GradleDependency
     compileSdkVersion 37
@@ -28,9 +28,9 @@ android {
         //noinspection OldTargetApi
         targetSdk 36
 
-        applicationId "ua.com.radiokot.photoprism"
-        versionCode 73
-        versionName "1.47.1"
+        applicationId "iecxiv.videoreel"
+        versionCode 7301
+        versionName "1.47.1-videoreel.1"
 
         // Must be aligned with @xml/locale_config and values-*.
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",
