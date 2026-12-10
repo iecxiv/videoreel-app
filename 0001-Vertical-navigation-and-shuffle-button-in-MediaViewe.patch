@@ -1,0 +1,246 @@
+From f708b93256158bcd0391cbfbbad5e536b1a5b0a9 Mon Sep 17 00:00:00 2001
+From: iecxiv <iecxiv@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 21:14:30 +0100
+Subject: [PATCH] Vertical navigation and shuffle button in MediaViewerActivity
+
+---
+ .../viewer/view/MediaViewerActivity.kt        | 149 +++++++++++++++++-
+ app/src/main/res/drawable/ic_shuffle.xml      |   9 ++
+ .../main/res/layout/activity_media_viewer.xml |  11 ++
+ 3 files changed, 167 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/main/res/drawable/ic_shuffle.xml
+
+diff --git a/app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/MediaViewerActivity.kt b/app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/MediaViewerActivity.kt
+index ea38cb46..0d68036e 100644
+--- a/app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/MediaViewerActivity.kt
++++ b/app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/MediaViewerActivity.kt
+@@ -90,6 +90,8 @@ class MediaViewerActivity : BaseActivity() {
+     private val log = kLogger("MMediaViewerActivity")
+     private lateinit var view: ActivityMediaViewerBinding
+     private val viewModel: GalleryMediaViewerViewModel by viewModel()
++    // 👇 ESTA VARIABLE CONTROLA SI EL SHUFFLE ESTÁ ACTIVO O NO 👇
++    private var isRandomActive = false
+     private val videoPlayerCacheViewModel: VideoPlayerCacheViewModel by viewModel()
+     private val fileReturnIntentCreator: FileReturnIntentCreator by inject()
+     private val dateTimeDateFormat: DateFormat by inject(named(UTC_DATE_TIME_DATE_FORMAT))
+@@ -156,6 +158,9 @@ class MediaViewerActivity : BaseActivity() {
+         view = ActivityMediaViewerBinding.inflate(layoutInflater)
+         setContentView(view.root)
+ 
++        // 👇 AÑADE ESTA LÍNEA AQUÍ (o donde se configure view.viewPager)
++        view.viewPager.orientation = androidx.viewpager2.widget.ViewPager2.ORIENTATION_VERTICAL
++
+         supportActionBar?.hide()
+ 
+         val mediaIndex = intent.getIntExtra(MEDIA_INDEX_KEY, -1)
+@@ -203,6 +208,121 @@ class MediaViewerActivity : BaseActivity() {
+         downloadProgressView.init()
+         initFullScreenToggle()
+         initKeyboardNavigation()
++
++        // 1. Extraemos los colores nativos correctos para lograr homogeneidad total
++        val initialTypedValue = android.util.TypedValue()
++
++        // Buscamos el color oficial de los iconos de la app (Grisáceo Material3)
++        theme.resolveAttribute(com.google.android.material.R.attr.colorOnSurfaceVariant, initialTypedValue, true)
++        val defaultIconColor = initialTypedValue.data
++
++        // Fuerza el estado estético inicial idéntico a los otros 3 botones
++        view.randomButton.iconTint = android.content.res.ColorStateList.valueOf(defaultIconColor)
++
++        // 2. Configuración del comportamiento del botón al hacer clic
++        view.randomButton.setOnClickListener {
++            isRandomActive = !isRandomActive
++
++            val typedValue = android.util.TypedValue()
++
++            if (isRandomActive) {
++                // MODO ACTIVADO: Fondo Morado + Icono Blanco
++                theme.resolveAttribute(
++                    com.google.android.material.R.attr.colorPrimary,
++                    typedValue,
++                    true
++                )
++                val primaryColor = typedValue.data
++
++                view.randomButton.setBackgroundColor(primaryColor)
++                view.randomButton.iconTint =
++                    android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
++
++                com.google.android.material.snackbar.Snackbar.make(
++                    view.root,
++                    "Modo Aleatorio: ACTIVADO",
++                    com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
++                ).show()
++            } else {
++                // MODO DESACTIVADO: Fondo Neutral + Icono Gris Oficial (Igual a los otros 3)
++                theme.resolveAttribute(
++                    com.google.android.material.R.attr.colorSurface,
++                    typedValue,
++                    true
++                )
++                val surfaceColor = typedValue.data
++
++                view.randomButton.setBackgroundColor(surfaceColor)
++                // Usamos el color grisáceo que extrajimos al principio para el icono
++                view.randomButton.iconTint =
++                    android.content.res.ColorStateList.valueOf(defaultIconColor)
++
++                com.google.android.material.snackbar.Snackbar.make(
++                    view.root,
++                    "Modo Aleatorio: DESACTIVADO",
++                    com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
++                ).show()
++            }// 1. Extraemos los colores nativos correctos para lograr homogeneidad total
++            val initialTypedValue = android.util.TypedValue()
++
++            // Buscamos el color oficial de los iconos de la app (Grisáceo Material3)
++            theme.resolveAttribute(
++                com.google.android.material.R.attr.colorOnSurfaceVariant,
++                initialTypedValue,
++                true
++            )
++            val defaultIconColor = initialTypedValue.data
++
++            // Fuerza el estado estético inicial idéntico a los otros 3 botones
++            view.randomButton.iconTint =
++                android.content.res.ColorStateList.valueOf(defaultIconColor)
++
++            // 2. Configuración del comportamiento del botón al hacer clic
++            view.randomButton.setOnClickListener {
++                isRandomActive = !isRandomActive
++
++                val typedValue = android.util.TypedValue()
++
++                if (isRandomActive) {
++                    // MODO ACTIVADO: Fondo Morado + Icono Blanco
++                    theme.resolveAttribute(
++                        com.google.android.material.R.attr.colorPrimary,
++                        typedValue,
++                        true
++                    )
++                    val primaryColor = typedValue.data
++
++                    view.randomButton.setBackgroundColor(primaryColor)
++                    view.randomButton.iconTint =
++                        android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
++
++                    com.google.android.material.snackbar.Snackbar.make(
++                        view.root,
++                        "Modo Aleatorio: ACTIVADO",
++                        com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
++                    ).show()
++                } else {
++                    // MODO DESACTIVADO: Fondo Neutral + Icono Gris Oficial (Igual a los otros 3)
++                    theme.resolveAttribute(
++                        com.google.android.material.R.attr.colorSurface,
++                        typedValue,
++                        true
++                    )
++                    val surfaceColor = typedValue.data
++
++                    view.randomButton.setBackgroundColor(surfaceColor)
++                    // Usamos el color grisáceo que extrajimos al principio para el icono
++                    view.randomButton.iconTint =
++                        android.content.res.ColorStateList.valueOf(defaultIconColor)
++
++                    com.google.android.material.snackbar.Snackbar.make(
++                        view.root,
++                        "Modo Aleatorio: DESACTIVADO",
++                        com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
++                    ).show()
++                }
++            }
++        }
+     }
+ 
+     private fun initPager(
+@@ -1168,11 +1288,36 @@ class MediaViewerActivity : BaseActivity() {
+                 // for possible further swipe.
+                 swipeToDismissHandler.onTouch(view.root, event)
+             } else if (swipeDirectionDetector.detectedDirection in SWIPE_TO_DISMISS_DIRECTIONS) {
++                // 👇 AÑADE ESTA LÍNEA: Desactiva temporalmente el scroll vertical del ViewPager
++                // para que no intente cambiar de foto mientras el usuario arrastra hacia los lados para cerrar.
++                view.viewPager.isUserInputEnabled = false
+                 // When dragging and the swipe in required direction is detected,
+                 // dispatch further touch events to the handler.
+                 return swipeToDismissHandler.onTouch(view.root, event)
+             }
+         }
++        // 🚀 SALTO ALEATORIO CONTROLADO POR EL BOTÓN INFERIOR
++        if (event.action == MotionEvent.ACTION_UP || event.action == MotionEvent.ACTION_CANCEL) {
++            view.viewPager.isUserInputEnabled = true
++
++            if (isRandomActive && !isZoomed &&
++                (swipeDirectionDetector.detectedDirection == SwipeDirection.UP ||
++                        swipeDirectionDetector.detectedDirection == SwipeDirection.DOWN)) {
++
++                val totalItems = viewerPagesAdapter.adapterItemCount
++                if (totalItems > 1) {
++                    val currentPos = view.viewPager.currentItem
++                    var randomPosition = (0 until totalItems).random()
++
++                    if (randomPosition == currentPos) {
++                        randomPosition = (currentPos + 1) % totalItems
++                    }
++
++                    view.viewPager.setCurrentItem(randomPosition, false)
++                    return true
++                }
++            }
++        }
+ 
+         return super.dispatchTouchEvent(event)
+     }
+@@ -1214,8 +1359,8 @@ class MediaViewerActivity : BaseActivity() {
+         private const val IS_PAGE_INDICATOR_ENABLED_KEY = "is-page-indicator-enabled"
+ 
+         private val SWIPE_TO_DISMISS_DIRECTIONS = setOf(
+-            SwipeDirection.DOWN,
+-            SwipeDirection.UP,
++            SwipeDirection.LEFT,
++            SwipeDirection.RIGHT,
+         )
+ 
+         /**
+diff --git a/app/src/main/res/drawable/ic_shuffle.xml b/app/src/main/res/drawable/ic_shuffle.xml
+new file mode 100644
+index 00000000..ae902082
+--- /dev/null
++++ b/app/src/main/res/drawable/ic_shuffle.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFF"
++        android:pathData="M10.59,9.17L5.41,4L4,5.41l5.17,5.17L10.59,9.17z M14.5,4l2.04,2.04L4,18.59L5.41,20L17.96,7.46L20,9.5V4H14.5z M14.83,13.41l-1.41,1.41l3.13,3.13L14.5,20H20v-5.5l-2.04,2.04L14.83,13.41z"/>
++</vector>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/activity_media_viewer.xml b/app/src/main/res/layout/activity_media_viewer.xml
+index 7061f8d7..5b1b60b5 100644
+--- a/app/src/main/res/layout/activity_media_viewer.xml
++++ b/app/src/main/res/layout/activity_media_viewer.xml
+@@ -141,6 +141,17 @@
+             app:icon="@drawable/ic_favorite"
+             tools:targetApi="o" />
+ 
++        <!-- Botón de Modo Aleatorio con el icono oficial de Shuffle -->
++        <com.google.android.material.button.MaterialButton
++            android:id="@+id/random_button"
++            style="?materialIconButtonFilledTonalStyle"
++            android:layout_width="48dp"
++            android:layout_height="48dp"
++            android:layout_marginHorizontal="@dimen/media_viewer_buttons_horizontal_spacing"
++            android:contentDescription="Modo Aleatorio"
++            app:icon="@drawable/ic_shuffle"
++            tools:ignore="MissingConstraints" />
++
+     </com.google.android.flexbox.FlexboxLayout>
+ 
+     <com.tbuonomo.viewpagerdotsindicator.WormDotsIndicator
+-- 
+2.47.3
+
