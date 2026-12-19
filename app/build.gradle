@@ -29,8 +29,8 @@ android {
         targetSdk 36
 
         applicationId "iecxiv.videoreel"
-        versionCode 7301
-        versionName "1.47.1-videoreel.1"
+        versionCode 7401
+        versionName "1.47.2-videoreel.1"
 
         // Must be aligned with @xml/locale_config and values-*.
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",

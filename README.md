@@ -2,7 +2,7 @@
 
 > **VideoReel is a modified fork of [PhotoPrism Gallery for Android](https://github.com/Radiokot/photoprism-android-client) by Radiokot.**
 > It is an independent repository, not affiliated with or endorsed by the original author.
-> Based on upstream version **1.47.1** (commit `345a8fea`), synced on 2026-11-29.
+> Based on upstream version **1.47.2** (commit `01d1dfc8`), synced on 2026-12-19.
 > Licensed under the **GNU GPL v3.0**, the same license as the original project (see [LICENSE](LICENSE)).
 
 ## What is different from the original
@@ -15,7 +15,7 @@
 - Upstream CI workflows and fastlane metadata were removed.
 
 Modifications are tracked in this repository's git history (the `upstream` branch holds the untouched original history),
-as required by GPL-3.0 section 5(a). Current version: `1.47.1-videoreel.1`.
+as required by GPL-3.0 section 5(a). Current version: `1.47.2-videoreel.1`.
 
 ---
 
@@ -60,7 +60,7 @@ For this, I recommend [Autosync](https://play.google.com/store/apps/details?id=c
 
 ## Compatibility
 The gallery runs on Android 5.0+ and it is confirmed to work with the PhotoPrism release of 
-[September 19, 2026](https://github.com/photoprism/photoprism/releases/tag/260919-28c46a116).
+[October 29, 2026](https://github.com/photoprism/photoprism/releases/tag/261029-963b58c50).
 Compatibility with older PhotoPrism versions may be partial.
 
 ## Download

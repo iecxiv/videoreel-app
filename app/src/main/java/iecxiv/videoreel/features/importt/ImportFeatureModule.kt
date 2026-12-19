@@ -8,7 +8,7 @@ import org.koin.dsl.module
 import iecxiv.videoreel.env.data.model.EnvSession
 import iecxiv.videoreel.features.albums.albumsFeatureModule
 import iecxiv.videoreel.features.importt.logic.ImportFilesUseCase
-import iecxiv.videoreel.features.importt.logic.ParseImportIntentUseCase
+import iecxiv.videoreel.features.importt.logic.ParseImportIntent
 import iecxiv.videoreel.features.importt.view.ImportNotificationsManager
 import iecxiv.videoreel.features.importt.view.model.ImportViewModel
 
@@ -29,10 +29,10 @@ val importFeatureModule = module {
     }
 
     single {
-        ParseImportIntentUseCase(
+        ParseImportIntent(
             contentResolver = androidApplication().contentResolver,
         )
-    } bind ParseImportIntentUseCase::class
+    } bind ParseImportIntent::class
 
     singleOf(::ImportNotificationsManager)
 }
